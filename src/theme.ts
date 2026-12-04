@@ -1,4 +1,4 @@
-import type { TextStyle } from 'react-native';
+import type { TextStyle, ViewStyle } from 'react-native';
 
 // Same tokens as the website (app/globals.css). Light mode only.
 export const colors = {
@@ -41,6 +41,16 @@ export const radius = 4;
 
 // Minimum touch target (Apple 44pt).
 export const touchTarget = 44;
+
+// On wide screens (iPad), reading content (one-column lists, forms, a painting's
+// page) sits in a centered column this wide. Every iPhone is narrower, so phones
+// are unchanged. Walls use more columns instead (PaintingGrid).
+export const readableWidth = 600;
+export const readableColumn = {
+  width: '100%',
+  maxWidth: readableWidth,
+  alignSelf: 'center',
+} as const satisfies ViewStyle;
 
 // The paper grain tile is drawn at this opacity (website: 0.02).
 export const paperGrainOpacity = 0.02;

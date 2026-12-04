@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { PaperBackground } from '@/components/paper-background';
 import { Text } from '@/components/text';
-import { spacing } from '@/theme';
+import { readableColumn, spacing } from '@/theme';
 
 type AuthFormProps = {
   title: string;
@@ -18,7 +18,7 @@ export function AuthForm({ title, intro, children }: AuthFormProps) {
   return (
     <PaperBackground>
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, readableColumn]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"

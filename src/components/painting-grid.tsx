@@ -1,12 +1,12 @@
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useScrollToTop } from 'expo-router';
 import { useRef, type ReactElement, type RefObject } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { PaintingCard } from '@/components/painting-card';
 import { useBlockedIds } from '@/data/blocks';
 import type { Painting } from '@/data/paintings';
-import { colors, spacing } from '@/theme';
+import { colors, readableColumn, spacing } from '@/theme';
 
 type Item =
   | { type: 'painting'; painting: Painting }
@@ -14,8 +14,9 @@ type Item =
 
 type PaintingGridProps = {
   paintings: Painting[];
-  // 1: one post per row, like a feed. 2: packed like a wall, each card dropping
-  // into the shorter column.
+  // 1: one post per row, like a feed (a centered column on iPad). 2: packed like
+  // a wall, each card dropping into the shorter column: 2 columns on phones, up
+  // to 5 on wider screens (wallColumns).
   columns?: 1 | 2;
   // Off on an artist's page, where every painting is theirs.
   showArtist?: boolean;
@@ -51,6 +52,9 @@ export function PaintingGrid({
   onRefresh,
 }: PaintingGridProps) {
   const oneColumn = columns === 1;
+  // The window, not the screen: an iPad window can be any width, and it rotates.
+  const { width } = useWindowDimensions();
+  const count = oneColumn ? 1 : wallColumns(width);
   const listRef = useRef<FlashListRef<Item>>(null);
   // Tapping the open tab again scrolls back to the top (does nothing off the tabs).
   useScrollToTop(listRef as RefObject<FlashListRef<Item>>);
@@ -94,20 +98,21 @@ export function PaintingGrid({
             item.floatOnly && target !== 'StickyHeader' ? (
               <View style={styles.sectionGap} />
             ) : (
-              <View style={styles.section}>{renderSection?.(item.section)}</View>
+              <View style={[styles.section, readableColumn]}>{renderSection?.(item.section)}</View>
             )
           ) : (
-            <View style={oneColumn ? styles.row : styles.cell}>
+            <View style={oneColumn ? [styles.row, readableColumn] : styles.cell}>
               <PaintingCard painting={item.painting} bleed={oneColumn} showArtist={showArtist} />
             </View>
           )
         }
-        masonry={columns > 1}
-        numColumns={columns}
-        // One column runs paintings edge to edge; everything else keeps the page margin.
-        ListHeaderComponent={header && <View style={oneColumn && styles.inset}>{header}</View>}
-        ListEmptyComponent={empty && <View style={oneColumn && styles.inset}>{empty}</View>}
-        ListFooterComponent={footer && <View style={oneColumn && styles.inset}>{footer}</View>}
+        masonry={count > 1}
+        numColumns={count}
+        // One column runs paintings edge to edge (of the readable column, on iPad);
+        // everything else keeps the page margin.
+        ListHeaderComponent={header && <View style={oneColumn && oneColumnInset}>{header}</View>}
+        ListEmptyComponent={empty && <View style={oneColumn && oneColumnInset}>{empty}</View>}
+        ListFooterComponent={footer && <View style={oneColumn && oneColumnInset}>{footer}</View>}
         onEndReached={onEndReached}
         onEndReachedThreshold={1}
         refreshControl={
@@ -124,6 +129,11 @@ export function PaintingGrid({
       />
     </View>
   );
+}
+
+// Walls: about 240pt a column. Every phone gets 2; an iPad 3 to 5, by window width.
+function wallColumns(width: number) {
+  return Math.min(5, Math.max(2, Math.floor(width / 240)));
 }
 
 const styles = StyleSheet.create({
@@ -162,3 +172,5 @@ const styles = StyleSheet.create({
     height: spacing.md,
   },
 });
+
+const oneColumnInset = [styles.inset, readableColumn];

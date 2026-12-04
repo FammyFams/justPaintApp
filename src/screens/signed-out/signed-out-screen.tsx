@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PaperBackground } from '@/components/paper-background';
 import { RequireAccount } from '@/components/require-account';
 import { Text } from '@/components/text';
-import { spacing } from '@/theme';
+import { readableColumn, spacing } from '@/theme';
 
 type SignedOutScreenProps = {
   title: string;
@@ -17,7 +17,10 @@ export function SignedOutScreen({ title, note }: SignedOutScreenProps) {
   return (
     <PaperBackground>
       <SafeAreaView edges={['top']} style={styles.safe}>
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          contentContainerStyle={[styles.content, readableColumn]}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.heading}>
             <Text variant="display" accessibilityRole="header" style={styles.center}>
               {title}

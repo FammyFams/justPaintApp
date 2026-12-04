@@ -24,7 +24,7 @@
         "tinted": "./assets/images/ios-icon-tinted.png"
       },
       "bundleIdentifier": "art.justpaint.app",
-      "supportsTablet": false,
+      "supportsTablet": true,
       "config": {
         "usesNonExemptEncryption": false
       },

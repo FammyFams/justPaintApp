@@ -9,7 +9,7 @@ import { Text } from '@/components/text';
 import { useNotifications, useSeeAll, useTapNotification } from '@/data/notifications';
 import { ActivityRow } from '@/screens/activity/activity-row';
 import { BadgePrompt } from '@/screens/activity/badge-prompt';
-import { colors, spacing } from '@/theme';
+import { colors, readableColumn, spacing } from '@/theme';
 
 // The signed-in Activity tab: hearts and comments on your paintings, newest
 // first. Opening the tab marks them all seen, so the count clears at once;
@@ -87,7 +87,7 @@ export function ActivityList() {
             />
           }
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, readableColumn]}
         />
       </SafeAreaView>
     </PaperBackground>

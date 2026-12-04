@@ -20,7 +20,7 @@ import { ChallengeOption } from '@/screens/post/challenge-option';
 import { PhotoBox } from '@/screens/post/photo-box';
 import { pickPhoto, type PickedPhoto } from '@/screens/post/pick-photo';
 import { TagPicker } from '@/screens/post/tag-picker';
-import { spacing } from '@/theme';
+import { readableColumn, spacing } from '@/theme';
 
 // The website's upload form, for signed-in people. Posting opens the new
 // painting over the profile; the form starts fresh for the next one.
@@ -91,7 +91,7 @@ export function PostForm() {
     <PaperBackground>
       <SafeAreaView edges={['top']} style={styles.safe}>
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, readableColumn]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"

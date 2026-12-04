@@ -12,7 +12,7 @@ import { env } from '@/lib/env';
 import { AccountActions } from '@/screens/settings/account-actions';
 import { AvatarPicker } from '@/screens/settings/avatar-picker';
 import { ProfileForm } from '@/screens/settings/profile-form';
-import { colors, spacing } from '@/theme';
+import { colors, readableColumn, spacing } from '@/theme';
 
 
 // Pushed from the Profile tab, only while signed in.
@@ -23,7 +23,7 @@ export function SettingsScreen() {
   return (
     <PaperBackground>
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, readableColumn]}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"

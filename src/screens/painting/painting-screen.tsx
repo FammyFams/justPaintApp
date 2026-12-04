@@ -23,9 +23,10 @@ import { formatDate } from '@/lib/dates';
 import { env } from '@/lib/env';
 import { CommentList } from '@/screens/painting/comment-list';
 import { DeletePaintingButton } from '@/screens/painting/delete-painting-button';
+import { useFitPainting } from '@/screens/painting/fit-painting';
 import { TagLinks } from '@/screens/painting/tag-links';
 import { ZoomableImage } from '@/components/zoomable-image';
-import { colors, fonts, spacing, touchTarget } from '@/theme';
+import { colors, fonts, readableColumn, spacing, touchTarget } from '@/theme';
 
 export function PaintingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -34,6 +35,7 @@ export function PaintingScreen() {
   const artist = painting.data?.artistId
     ? { id: painting.data.artistId, name: painting.data.authorName }
     : null;
+  const fit = useFitPainting(painting.data ? aspectRatios[painting.data.aspect] : 1);
 
   const share = () => {
     const url = `${env.siteUrl}/painting/${id}`;
@@ -76,18 +78,20 @@ export function PaintingScreen() {
         <BlockedNotice artist={artist} />
       ) : painting.data ? (
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, readableColumn]}
           showsVerticalScrollIndicator={false}
           // Room for the keyboard under the comment box (iOS; Android resizes).
           automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
         >
-          <ZoomableImage
-            uri={painting.data.imageUrl}
-            initialAspectRatio={aspectRatios[painting.data.aspect]}
-            label={painting.data.title}
-          />
+          <View style={fit}>
+            <ZoomableImage
+              uri={painting.data.imageUrl}
+              initialAspectRatio={aspectRatios[painting.data.aspect]}
+              label={painting.data.title}
+            />
+          </View>
           <View style={styles.details}>
             <View style={styles.titleBlock}>
               <Text variant="title" accessibilityRole="header">

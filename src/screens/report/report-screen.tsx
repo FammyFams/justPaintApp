@@ -11,7 +11,7 @@ import { TextField } from '@/components/text-field';
 import { errorMessage, useSession } from '@/data/account';
 import { REPORT_DETAILS_MAX, useSendReport, type ReportReason } from '@/data/reports';
 import { ReasonPicker } from '@/screens/report/reason-picker';
-import { spacing } from '@/theme';
+import { readableColumn, spacing } from '@/theme';
 
 // The website's /report form for one painting (opened from a ⋯ menu), with
 // or without an account. `about` fills in the details, e.g. a reported comment.
@@ -61,7 +61,7 @@ export function ReportScreen() {
   return (
     <PaperBackground>
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, readableColumn]}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"

@@ -7,7 +7,7 @@ import { Text } from '@/components/text';
 import { errorMessage } from '@/data/account';
 import { useBlocks, useUnblock } from '@/data/blocks';
 import { formatDate } from '@/lib/dates';
-import { colors, spacing } from '@/theme';
+import { colors, readableColumn, spacing } from '@/theme';
 
 // Settings → blocked artists, to unblock. Only while signed in.
 export function BlockedScreen() {
@@ -17,7 +17,7 @@ export function BlockedScreen() {
   return (
     <PaperBackground>
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, readableColumn]}
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
       >
